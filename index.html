@@ -340,6 +340,25 @@ function toggleDay(id, index) {
   renderQuests();
 }
 
+function editQuest(id) {
+  const quest = quests.find(q => q.id === id);
+  if (!quest) return;
+
+  const name = prompt("Название квеста:", quest.name);
+
+  if (name === null || !name.trim()) return;
+
+  const reward = prompt("Награда:", quest.reward || "");
+
+  if (reward === null) return;
+
+  quest.name = name.trim();
+  quest.reward = reward.trim();
+
+  save();
+  renderQuests();
+}
+  
 function deleteQuest(id) {
   if (!confirm("Удалить этот квест?")) return;
 
@@ -396,11 +415,17 @@ function renderQuests() {
                     : "Квест в процессе"}
                 </small>
 
-                <button class="secondary"
-                        onclick="deleteQuest(${q.id})">
-                  Удалить
-                </button>
-              </div>
+<div style="display:flex; gap:6px; flex-wrap:wrap;">
+  <button class="secondary"
+          onclick="editQuest(${q.id})">
+    ✎ Изменить
+  </button>
+
+  <button class="secondary"
+          onclick="deleteQuest(${q.id})">
+    Удалить
+  </button>
+</div>
             </article>
           `;
         }).join("");
