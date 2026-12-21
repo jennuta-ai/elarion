@@ -19,3 +19,12 @@ html{background:#181510 url('library.webp') center center/cover no-repeat fixed}
 /* Keep the keeper visible on wide screens. */
 @media(min-width:1100px){.hero-stage{padding-right:0;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr)}.hero-figure{padding-left:clamp(80px,12vw,210px)}}
 @media(max-width:799px) and (orientation:portrait){html{background-position:35% center}}
+
+/* Individual castle rooms, original full-resolution art. */
+html[data-room="0"]{--panel:#263b2c;background-image:url("room-0.png")}
+html[data-room="1"]{--panel:#222e49;background-image:url("room-1.png")}
+html[data-room="2"]{--panel:#492c25;background-image:url("room-2.png")}
+html[data-room="3"]{--panel:#422b4b;background-image:url("room-3.png")}
+html[data-room="4"]{--panel:#512e40;background-image:url("room-4.png")}
+html[data-room="5"]{--panel:#50382a;background-image:url("room-5.png")}
+html[data-room]:not([data-room="library"]) main{background:#171511b8;backdrop-filter:none}html[data-room]:not([data-room="library"]) nav{background:var(--panel)}html[data-room]:not([data-room="library"]) main>.panel:not(.quest-paper){background:var(--panel)}
