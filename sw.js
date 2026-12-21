@@ -1,5 +1,5 @@
-const CACHE='elarion-shell-v072-final';
-const SHELL=['./index.html','./style.css?v=0.7.2','./app.js?v=0.7.2','./pwa.js?v=0.7.2','./manifest.json','./icon-192.png','./icon-512.png','./library.webp','./hero.webp'];
+const CACHE='elarion-shell-v072a';
+const SHELL=['./index.html','./style.css?v=0.7.2a','./app.js?v=0.7.2a','./pwa.js?v=0.7.2a','./manifest.json','./icon-192.png','./icon-512.png','./library.webp','./hero.webp'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();for(const client of await self.clients.matchAll({type:'window'})){try{await client.navigate(client.url)}catch{}}})()));
 self.addEventListener('message',e=>{if(e.data==='ACTIVATE_UPDATE')self.skipWaiting()});
