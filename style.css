@@ -41,3 +41,19 @@ html[data-room]:not([data-room="library"]) main{background:#171511b8;backdrop-fi
 /* Keeper launcher: dedicated close-up, no changes to dialogue portraits. */
 #keeper-launch img{width:48px;height:48px;flex:0 0 48px;object-fit:cover;object-position:center;border:1px solid #b99a60;box-sizing:border-box;background:#392b22}
 #keeper-launch span{white-space:nowrap;font-size:1rem;line-height:1.2}
+
+/* v0.7.8 — translucent library panels */
+:root{--panel:rgba(28,24,19,.74);--muted:#d4c8b1}
+main:not(.hero-layout){background:rgba(23,21,17,.28)}
+.panel:not(.quest-paper),#pwa-status,.hero-layout>details{background:rgba(28,24,19,.74);border-color:#9c8052}
+.hero-stats{background:rgba(28,24,19,.36)}
+.hero-stat{background:linear-gradient(110deg,color-mix(in srgb,var(--tone) 74%,transparent),rgba(33,27,23,.70))}
+.grid .sphere{background:color-mix(in srgb,var(--tone) 74%,transparent)!important;border-color:#9c8052}
+button:not(.primary):not(.day),input,textarea,select{border-color:#8d794c}
+main button:not(.primary):not(.day):not(.sphere):not(.hero-stat),#pwa-action,main input,main textarea,main select{background:rgba(45,37,28,.74)}
+main select option{background:#302a21;color:#eee5d2}
+.hero-rank{font-size:17px;line-height:1.35;margin-top:6px;color:#f5dca8;letter-spacing:normal}
+.note-preview{padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.note-line{margin:5px 0}.note-blank{height:.65em}.note-check-row{display:flex;align-items:center;gap:8px;white-space:normal}.note-check-row label{flex:1;margin:4px 0;min-width:0}.note-check-row input{accent-color:#d9bc83;flex:none;width:19px;height:19px}.note-check-row input:checked+span{text-decoration:line-through;color:#c4b8a2}.note-check-row button{min-height:32px;padding:3px 10px}.note-editor{margin:12px 0}.note-editor textarea{margin-top:8px}
+#keeper-dialog{background:linear-gradient(90deg,rgba(20,15,11,.14),rgba(20,15,11,.42) 44%,rgba(20,15,11,.87) 65%,rgba(20,15,11,.92)),url('library.webp') center/cover no-repeat}
+.keeper-choices button,.keeper-close{background:rgba(35,27,19,.65)}.keeper-text button:hover{background:rgba(74,57,39,.85)}
+@media(max-width:600px) and (orientation:portrait){#keeper-dialog{background:linear-gradient(180deg,rgba(20,15,11,.15),rgba(20,15,11,.88) 38%,rgba(20,15,11,.94)),url('library.webp') center/cover no-repeat}}
