@@ -1,5 +1,5 @@
-const CACHE='elarion-shell-v077';
-const SHELL=['./index.html','./style.css?v=0.7.7','./app.js?v=0.7.7','./pwa.js?v=0.7.7','./manifest.json','./icon-192.png','./icon-512.png','./library.webp','./hero.webp','./hero-1.webp','./room-0.png','./room-1.png','./room-2.png','./room-3.png','./room-4.png','./room-5.png','./asterion.js?v=0.7.7','./asterion-0.png','./asterion-1.png','./asterion-2.png','./asterion-3.png','./asterion-4.png','./asterion-5.png'];
+const CACHE='elarion-shell-v077a';
+const SHELL=['./index.html','./style.css?v=0.7.7a','./app.js?v=0.7.7a','./pwa.js?v=0.7.7a','./manifest.json','./icon-192.png','./icon-512.png','./library.webp','./hero.webp','./hero-1-hq.webp','./room-0.png','./room-1.png','./room-2.png','./room-3.png','./room-4.png','./room-5.png','./asterion.js?v=0.7.7a','./asterion-avatar.webp','./asterion-0.png','./asterion-1.png','./asterion-2.png','./asterion-3.png','./asterion-4.png','./asterion-5.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();for(const client of await self.clients.matchAll({type:'window'})){try{await client.navigate(client.url)}catch{}}})()));
 self.addEventListener('message',e=>{if(e.data==='ACTIVATE_UPDATE')self.skipWaiting()});
